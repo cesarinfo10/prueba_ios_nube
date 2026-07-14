@@ -11,7 +11,7 @@ jobs:
     steps:
       # 1. Clona tu código desde GitHub a la Mac
       - name: Descargar el código
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
       # 2. Instala Flutter en la Mac de la nube
       - name: Instalar Flutter
         uses: subosito/flutter-action@v2
@@ -25,7 +25,7 @@ jobs:
         run: flutter build ios --release --no-codesign
       # 5. Guardar el resultado para que puedas descargarlo
       - name: Subir el archivo compilado (Artefacto)
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ios-build
           path: build/ios/iphoneos/Runner.app
