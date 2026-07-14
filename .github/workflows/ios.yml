@@ -1,0 +1,31 @@
+name: Compilar iOS en la nube (Test)
+# Esto hace que se ejecute cada vez que subas código a la rama main
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build-ios:
+    # ¡Aquí le pedimos a GitHub que nos preste una Mac gratis!
+    runs-on: macos-latest
+    steps:
+      # 1. Clona tu código desde GitHub a la Mac
+      - name: Descargar el código
+        uses: actions/checkout@v3
+      # 2. Instala Flutter en la Mac de la nube
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      # 3. Descarga las dependencias de tu proyecto
+      - name: Instalar dependencias
+        run: flutter pub get
+      # 4. COMPILAR PARA IOS (Sin cuenta de pago de Apple)
+      - name: Compilar iOS (Sin firmar)
+        run: flutter build ios --release --no-codesign
+      # 5. Guardar el resultado para que puedas descargarlo
+      - name: Subir el archivo compilado (Artefacto)
+        uses: actions/upload-artifact@v3
+        with:
+          name: ios-build
+          path: build/ios/iphoneos/Runner.app
